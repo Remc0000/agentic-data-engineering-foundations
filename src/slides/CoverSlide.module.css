@@ -1,0 +1,88 @@
+.cover {
+  padding: 0 0 44px 0;
+}
+
+.body {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.welcome {
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.title {
+  font-size: clamp(44px, 5.2vw, 76px);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -2.5px;
+}
+
+.meta {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 22px;
+  margin-top: 10px;
+  padding: 14px 24px;
+  background: var(--surface-overlay);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+}
+.metaItem { display: flex; flex-direction: column; gap: 2px; }
+.metaLabel {
+  font-size: 11px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 1.2px; color: var(--muted-foreground);
+}
+.metaValue { font-size: 15px; font-weight: 600; color: var(--foreground); }
+.metaDivider { width: 1px; height: 32px; background: var(--border); }
+
+.agenda { padding: 24px 26px; }
+.agendaTitle {
+  font-size: 12px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 2px; color: var(--muted-foreground); margin-bottom: 14px;
+}
+.agendaList {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.agendaItem {
+  display: flex; align-items: center; gap: 14px;
+  padding: 8px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  font-size: 15px; font-weight: 500; color: var(--foreground);
+}
+.agendaItem:last-child { border-bottom: none; }
+.agendaNum {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px; font-weight: 700; color: var(--accent);
+  min-width: 22px;
+}
+
+.welcome { color: var(--gold); }
+.title { margin: 2px 0 4px; }
+.logos { margin-top: 10px; opacity: 0.9; }
+.agenda { position: relative; padding-top: 30px; overflow: visible; }
+.mascot {
+  position: absolute;
+  top: -96px; right: 18px;
+  width: 120px;
+  animation: coverBob 6s ease-in-out infinite;
+}
+@keyframes coverBob {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-8px) rotate(-2deg); }
+}

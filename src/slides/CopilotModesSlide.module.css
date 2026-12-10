@@ -1,0 +1,65 @@
+.copilotModes {
+  padding: 0 0 44px 0;
+}
+
+.autonomy {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--muted-foreground);
+  margin-bottom: -8px;
+}
+.autonomy i {
+  flex: 1; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--ice), var(--gold), var(--pine), var(--purple));
+  opacity: 0.6;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.item { min-width: 0; display: flex; }
+
+.card {
+  flex: 1;
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 20px;
+}
+.head { display: flex; align-items: center; gap: 10px; }
+.icon { font-size: 26px; }
+.name { font-size: 22px; font-weight: 800; color: var(--card-accent); }
+.meter { margin-left: auto; display: inline-flex; gap: 3px; }
+.meter i { width: 6px; height: 14px; border-radius: 2px; background: var(--border); }
+.meter i.on { background: var(--card-accent); }
+.desc { font-size: 14.5px; line-height: 1.55; color: var(--foreground); flex: 1; }
+.when {
+  font-size: 13px; color: var(--muted-foreground);
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.whenLabel { font-weight: 700; color: var(--card-accent); }
+
+.surfacesRow {
+  display: flex; align-items: center; gap: 16px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-overlay);
+}
+.surfacesLabel {
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.surfaces {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 14px;
+}
+.surface {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 600; color: var(--foreground);
+}

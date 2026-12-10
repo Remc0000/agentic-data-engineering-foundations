@@ -1,0 +1,90 @@
+.codespaces {
+  padding: 0 0 44px 0;
+}
+
+.body {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 44px;
+  align-items: center;
+}
+
+.left { display: flex; flex-direction: column; gap: 16px; }
+
+.why {
+  list-style: none; margin: 0; padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+}
+.whyItem {
+  position: relative;
+  padding-left: 22px;
+  font-size: 14.5px; line-height: 1.45; color: var(--foreground);
+}
+.whyItem::before {
+  content: '✓';
+  position: absolute; left: 0; top: 0;
+  color: var(--pine); font-weight: 800;
+}
+
+.start {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+.startLabel { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted-foreground); }
+.startPath { font-size: 14px; color: var(--pine); white-space: pre; }
+.free { font-size: 13px; line-height: 1.5; color: var(--gold); }
+
+.right { display: flex; flex-direction: column; gap: 12px; }
+.howLabel { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); }
+
+.steps {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 12px;
+  position: relative;
+}
+.steps::before {
+  content: '';
+  position: absolute;
+  left: 27px; top: 28px; bottom: 28px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--ice), var(--pine));
+  opacity: 0.45;
+}
+.step {
+  position: relative;
+  display: flex; align-items: center; gap: 16px;
+}
+.stepNum {
+  position: relative;
+  flex-shrink: 0;
+  display: grid; place-items: center;
+  width: 56px; height: 56px;
+  border-radius: 16px;
+  font-size: 24px;
+  background: var(--card);
+  border: 1px solid color-mix(in srgb, var(--ice) 40%, transparent);
+}
+.stepNum em {
+  position: absolute; top: -6px; right: -6px;
+  width: 20px; height: 20px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-style: normal; font-size: 11px; font-weight: 800;
+  background: var(--accent); color: var(--background);
+}
+.stepText {
+  flex: 1;
+  display: flex; flex-direction: column; gap: 3px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+.stepTitle { font-size: 16px; color: var(--foreground); }
+.stepDesc { font-size: 13.5px; line-height: 1.45; color: var(--muted-foreground); }

@@ -1,0 +1,120 @@
+/* ── Christmas lights (progress garland) ─────────────────────────── */
+.lights {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 20;
+  height: 30px;
+  pointer-events: none;
+  overflow: visible clip;
+}
+.wire {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 16px;
+}
+.wire path { fill: none; stroke: #20304a; stroke-width: 0.6px; }
+.lights ul {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0 1.5%;
+  list-style: none;
+}
+.bulb {
+  position: relative;
+  width: 10px; height: 16px;
+  margin-top: 6px;
+  border-radius: 50% / 60% 60% 40% 40%;
+  background: var(--c);
+  box-shadow: 0 0 10px 2px var(--c);
+  animation: bulbGlow 1.8s ease-in-out infinite;
+  transition: background 0.4s, box-shadow 0.4s, opacity 0.4s;
+}
+.bulb::before {
+  content: '';
+  position: absolute;
+  top: -4px; left: 2px;
+  width: 6px; height: 5px;
+  border-radius: 2px;
+  background: #2a3a55;
+}
+.bulb:nth-child(odd) { margin-top: 9px; }
+.b0 { --c: var(--holly); animation-delay: 0s; }
+.b1 { --c: var(--gold); animation-delay: 0.45s; }
+.b2 { --c: var(--pine); animation-delay: 0.9s; }
+.b3 { --c: var(--ice); animation-delay: 1.35s; }
+.off {
+  animation: none;
+  background: color-mix(in srgb, var(--c) 22%, #0d1524);
+  box-shadow: 0 0 6px -1px color-mix(in srgb, var(--c) 25%, transparent);
+}
+.new {
+  animation:
+    bulbOn 0.6s ease-out calc(var(--k) * 80ms) both,
+    bulbGlow 1.8s ease-in-out calc(0.6s + var(--k) * 80ms) infinite;
+}
+.complete .bulb { animation: bulbChase 1.6s ease-in-out calc(0.9s + var(--n) * 50ms) infinite; }
+
+@keyframes bulbGlow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; box-shadow: 0 0 2px 0 var(--c); }
+}
+@keyframes bulbOn {
+  0% { background: color-mix(in srgb, var(--c) 22%, #0d1524); box-shadow: 0 0 6px -1px color-mix(in srgb, var(--c) 25%, transparent); }
+  100% { background: var(--c); box-shadow: 0 0 10px 2px var(--c); }
+}
+@keyframes bulbChase {
+  0%, 100% { opacity: 1; box-shadow: 0 0 10px 2px var(--c); transform: scale(1); }
+  15% { opacity: 1; box-shadow: 0 0 20px 7px var(--c); transform: scale(1.4); }
+  50% { opacity: 0.4; box-shadow: 0 0 2px 0 var(--c); }
+}
+
+/* ── Snowfall ────────────────────────────────────────────────────── */
+.snow {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+}
+
+/* ── Mascot with Santa hat ───────────────────────────────────────── */
+.mascot { position: relative; display: inline-block; line-height: 0; }
+.mascotImg { display: block; width: 100%; height: auto; }
+.hat {
+  position: absolute;
+  top: -22%; left: 12%;
+  width: 62%;
+  transform: rotate(-14deg);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+}
+.duck .hat { width: 58%; top: -16%; left: 18%; transform: rotate(-8deg); }
+
+.floating {
+  position: absolute;
+  right: 14px;
+  bottom: 58px;
+  z-index: 30;
+  width: 64px;
+  opacity: 0.75;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.4));
+  animation: bob 5s ease-in-out infinite;
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  25% { transform: translateY(-10px) rotate(2deg); }
+  50% { transform: translateY(-4px) rotate(0); }
+  75% { transform: translateY(-12px) rotate(-2deg); }
+}
+
+/* ── Partner logos ───────────────────────────────────────────────── */
+.logos { display: flex; align-items: center; gap: 20px; }
+.logos img { display: block; width: auto; }
+.logosSm { gap: 12px; }
+.logosSm img { height: 24px; }
+.logosMd img { height: 40px; }
+.divider { align-self: stretch; width: 1px; background: color-mix(in srgb, var(--foreground) 22%, transparent); }
+
+:global(html[data-export-mode='capture']) .bulb,
+:global(html[data-export-mode='capture']) .floating { animation: none !important; }

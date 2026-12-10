@@ -1,0 +1,73 @@
+.whatIsAgentic {
+  padding: 0 0 44px 0;
+}
+
+.definition {
+  font-size: clamp(17px, 1.55vw, 22px);
+  line-height: 1.5;
+  color: var(--foreground);
+  max-width: 940px;
+  padding-left: 16px;
+  border-left: 3px solid var(--gold);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+.compare { padding: 20px 24px; }
+.compareHead, .row {
+  display: grid;
+  grid-template-columns: 1fr 28px 1.15fr;
+  align-items: center;
+  gap: 10px;
+}
+.compareHead {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px;
+}
+.vibeHead { color: var(--muted-foreground); }
+.agenticHead { color: var(--pine); }
+
+.rows { display: flex; flex-direction: column; }
+.row {
+  padding: 12px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+  font-size: 15px;
+}
+.row:last-child { border-bottom: none; }
+.vibe { color: var(--muted-foreground); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--holly) 60%, transparent); }
+.arrow { color: var(--accent); text-align: center; font-weight: 700; }
+.agentic { color: var(--foreground); font-weight: 600; }
+
+.loopCard { display: flex; flex-direction: column; gap: 12px; padding: 20px 22px; }
+.loopTitle {
+  font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px;
+  color: var(--gold);
+}
+.loop {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.loopStep {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--ice) 5%, transparent);
+}
+.loopIcon { font-size: 22px; }
+.loopLabel { display: block; font-size: 15px; color: var(--foreground); }
+.loopDesc { display: block; font-size: 12px; color: var(--muted-foreground); line-height: 1.35; }
+.human {
+  margin-top: auto;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px dashed color-mix(in srgb, var(--gold) 50%, transparent);
+  font-size: 14px; font-weight: 600; color: var(--gold);
+}

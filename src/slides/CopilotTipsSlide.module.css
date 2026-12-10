@@ -1,0 +1,29 @@
+.copilotTips {
+  padding: 0 0 44px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.item { min-width: 0; display: flex; }
+
+.card {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px;
+}
+.icon {
+  flex-shrink: 0;
+  display: grid; place-items: center;
+  width: 46px; height: 46px;
+  border-radius: 12px;
+  font-size: 22px;
+  background: color-mix(in srgb, var(--card-accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--card-accent) 35%, transparent);
+}
+.title { font-size: 17px; font-weight: 800; color: var(--card-accent); margin-bottom: 6px; }
+.desc { font-size: 14px; line-height: 1.55; color: var(--muted-foreground); }

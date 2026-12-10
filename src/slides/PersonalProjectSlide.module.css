@@ -1,0 +1,93 @@
+.personalProject {
+  padding: 0 0 44px 0;
+}
+
+.body {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: minmax(240px, 0.36fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  width: 100%;
+  max-width: 1600px;
+}
+
+.side { display: flex; flex-direction: column; gap: 16px; }
+.title {
+  font-size: clamp(28px, 2.8vw, 42px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -1px;
+}
+.points {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.point {
+  position: relative;
+  padding-left: 20px;
+  font-size: 15px; line-height: 1.5; color: var(--muted-foreground);
+}
+.point::before {
+  content: '❄';
+  position: absolute; left: 0; top: 0;
+  color: var(--accent); font-size: 12px; line-height: 1.9;
+}
+.stack { display: flex; flex-wrap: wrap; gap: 7px; }
+
+.actions { display: flex; gap: 10px; margin-top: 4px; }
+.button, .ghost {
+  display: inline-flex; align-items: center;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font: inherit; font-size: 13px; font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button {
+  background: var(--accent);
+  color: var(--background);
+  border: 1px solid var(--accent);
+}
+.ghost {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.browser {
+  display: flex;
+  flex-direction: column;
+  height: min(72vh, calc(100vh - 160px));
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background: var(--card);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(143, 216, 255, 0.08);
+}
+.browserBar {
+  display: flex; align-items: center; gap: 14px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.dots { display: inline-flex; gap: 6px; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--border); }
+.dots i:nth-child(1) { background: var(--holly); }
+.dots i:nth-child(2) { background: var(--gold); }
+.dots i:nth-child(3) { background: var(--pine); }
+.url {
+  flex: 1;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: var(--background);
+  font-size: 12px;
+  color: var(--muted-foreground);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.frame {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: var(--frost);
+}

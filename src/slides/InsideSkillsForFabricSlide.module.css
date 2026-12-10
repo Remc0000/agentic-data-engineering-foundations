@@ -1,0 +1,100 @@
+.insideSkills {
+  padding: 0 0 44px 0;
+}
+
+.body {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.header { display: flex; flex-direction: column; gap: 8px; }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) 40px minmax(0, 1.5fr);
+  gap: 14px;
+  align-items: stretch;
+}
+.column { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.colLabel {
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px;
+  color: var(--muted-foreground);
+}
+
+.agents { display: flex; flex-direction: column; gap: 8px; }
+.agent {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--ice);
+  background: var(--card);
+}
+.agentName { font-size: 14px; color: var(--ice); }
+.agentDesc { font-size: 12.5px; color: var(--muted-foreground); }
+
+.delegates {
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.delegates::before {
+  content: '';
+  position: absolute; top: 12%; bottom: 12%; left: 50%;
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+  opacity: 0.5;
+}
+.delegates span {
+  position: relative;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  padding: 8px 4px;
+  background: var(--background);
+  font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--accent);
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  flex: 1;
+}
+.group { min-width: 0; display: flex; }
+.groupInner {
+  flex: 1;
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--group-color);
+  background: var(--card);
+}
+.groupTitle { font-size: 15px; color: var(--group-color); }
+.groupSkills { font-size: 12px; line-height: 1.55; color: var(--muted-foreground); }
+
+.flow {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px dashed color-mix(in srgb, var(--accent) 40%, transparent);
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+}
+.flowStep {
+  flex: 1;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13.5px; font-weight: 600;
+  color: var(--foreground);
+  text-align: center;
+  position: relative;
+}
+.flowStep:not(:last-child)::after {
+  content: '→';
+  position: absolute; right: -6px;
+  color: var(--accent);
+  font-weight: 700;
+}

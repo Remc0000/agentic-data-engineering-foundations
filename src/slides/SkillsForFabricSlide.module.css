@@ -1,0 +1,73 @@
+.skillsForFabric {
+  padding: 0 0 44px 0;
+}
+
+.body {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 44px;
+  align-items: center;
+}
+
+.left { display: flex; flex-direction: column; gap: 20px; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.stat > div {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--stat-color);
+  background: var(--card);
+}
+.statValue { font-size: 30px; font-weight: 900; line-height: 1.1; color: var(--stat-color); }
+.statLabel { font-size: 12px; font-weight: 600; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: 0.8px; }
+
+.hostsWrap { display: flex; flex-direction: column; gap: 8px; }
+.hostsLabel { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted-foreground); }
+.hosts { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.terminal {
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--background) 65%, black);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(143, 216, 255, 0.06);
+  overflow: hidden;
+}
+.termBar {
+  display: flex; align-items: center; gap: 7px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+}
+.termBar span { width: 11px; height: 11px; border-radius: 50%; background: var(--border); }
+.termBar span:nth-child(1) { background: var(--holly); }
+.termBar span:nth-child(2) { background: var(--gold); }
+.termBar span:nth-child(3) { background: var(--pine); }
+.termBar em { margin-left: 8px; font-style: normal; font-size: 12px; color: var(--muted-foreground); }
+
+.termBody {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 18px 20px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.termLine { min-width: 0; }
+.termLine code { font-family: inherit; white-space: pre-wrap; word-break: break-word; }
+.comment { color: var(--muted-foreground); opacity: 0.8; }
+.cmd { color: var(--frost); }
+.cmd::before { content: '$ '; color: var(--pine); }
+.prompt { color: var(--gold); margin-top: 6px; display: inline-block; }
+
+.termNote {
+  padding: 10px 20px 14px;
+  font-size: 13px;
+  color: var(--accent);
+  border-top: 1px dashed var(--border);
+}

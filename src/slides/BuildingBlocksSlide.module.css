@@ -1,0 +1,75 @@
+.buildingBlocks {
+  padding: 0 0 44px 0;
+}
+
+.youBar {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--ice) 35%, transparent);
+  background: color-mix(in srgb, var(--ice) 7%, transparent);
+  font-size: 16px;
+}
+.youText { font-weight: 600; color: var(--foreground); }
+
+.plugin {
+  position: relative;
+  padding: 26px 18px 18px;
+  border: 1.5px dashed color-mix(in srgb, var(--purple) 50%, transparent);
+  border-radius: 18px;
+}
+.pluginLabel {
+  position: absolute;
+  top: -11px; left: 20px;
+  padding: 0 10px;
+  background: var(--background);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.5px;
+  color: var(--purple);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px;
+}
+.item {
+  position: relative;
+  min-width: 0;
+  display: flex;
+}
+.item:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  right: -23px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px; font-weight: 700;
+  color: var(--accent);
+}
+
+.card {
+  flex: 1;
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 18px;
+}
+.cardHead { display: flex; align-items: center; gap: 10px; }
+.icon { font-size: 26px; }
+.name { font-size: 19px; font-weight: 800; color: var(--card-accent); }
+.what { font-size: 14px; line-height: 1.5; color: var(--muted-foreground); flex: 1; }
+.card > :last-child { align-self: flex-start; }
+
+.bottomRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.bar {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--bar-color);
+  background: var(--card);
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+.bar strong { color: var(--bar-color); font-size: 14px; }

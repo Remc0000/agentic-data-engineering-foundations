@@ -1,0 +1,94 @@
+.copilotModels {
+  padding: 0 0 44px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.col { display: flex; flex-direction: column; gap: 12px; padding: 18px 20px; }
+.colTitle { font-size: 17px; font-weight: 800; color: var(--card-accent); }
+
+.families { display: flex; flex-direction: column; gap: 6px; }
+.family {
+  display: flex; align-items: baseline; gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+}
+.family:last-child { border-bottom: none; }
+.familyName { min-width: 62px; font-size: 15px; color: var(--foreground); }
+.familyVendor { font-size: 13px; color: var(--muted-foreground); }
+.note {
+  margin-top: auto;
+  font-size: 12.5px; line-height: 1.45;
+  color: var(--ice);
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ice) 7%, transparent);
+}
+
+.sizes { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.size { display: flex; flex: 1; }
+.size > div {
+  flex: 1;
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--gold) 4%, transparent);
+}
+.sizeHead { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--foreground); }
+.sizeDot { border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+.small .sizeDot { width: 10px; height: 10px; opacity: 0.7; }
+.large .sizeDot { width: 18px; height: 18px; }
+.examples { font-size: 12.5px; font-weight: 600; color: var(--gold); }
+.sizeLine { font-size: 13px; line-height: 1.45; color: var(--muted-foreground); }
+
+.effortLead { font-size: 13px; line-height: 1.5; color: var(--muted-foreground); }
+.efforts { display: flex; flex-direction: column; gap: 10px; }
+.effort {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  align-items: center;
+}
+.effortLabel { font-size: 14px; color: var(--foreground); grid-row: span 2; }
+.effortBar { height: 8px; border-radius: 4px; background: var(--border); overflow: hidden; }
+.effortBar i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--ice), var(--pine)); }
+.effortDesc { font-size: 12px; color: var(--muted-foreground); }
+
+.rule {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: 1px dashed color-mix(in srgb, var(--gold) 50%, transparent);
+  background: color-mix(in srgb, var(--gold) 6%, transparent);
+  font-size: 15px; color: var(--foreground);
+}
+.ruleLabel { color: var(--gold); white-space: nowrap; }
+
+/* Auto & Fusion — let Copilot pick */
+.size > div { padding: 10px 14px; }
+.routersTitle {
+  font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ice);
+  margin-top: 2px;
+}
+.routers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.router {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 8px; row-gap: 2px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--ice) 35%, transparent);
+  background: color-mix(in srgb, var(--ice) 7%, transparent);
+  min-width: 0;
+}
+.routerIcon { font-size: 16px; grid-row: span 2; }
+.routerName { font-size: 14px; color: var(--foreground); }
+.routerDesc { font-size: 11.5px; line-height: 1.35; color: var(--muted-foreground); }

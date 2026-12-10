@@ -1,0 +1,147 @@
+/* Winter Bootcamp theme layer — cloned from the Agentic Data Engineering
+   Winter Bootcamp deck (natethebuilder.github.io/agentic-data-winter-bootcamp).
+   Deep night navy, ice / frost text, holly · gold · pine highlights,
+   Christmas lights, snowfall and a Copilot mascot in a Santa hat. */
+
+.theme {
+  --background: #050a15;
+  --foreground: #eef6ff;
+  --muted-foreground: #93a7c4;
+  --card: #0a1426;
+  --secondary: #0a1426;
+  --border: #1e2d49;
+  --accent: #8fd8ff;
+  --cyan: #a8ecff;
+  --purple: #b8a8ff;
+  --purple-deep: #34479e;
+  --green: #2fc27a;
+  --blue-glow: #7ea7ff;
+  --ice: #8fd8ff;
+  --gold: #ffd36b;
+  --holly: #ff4d61;
+  --pine: #2fc27a;
+  --frost: #f4f9ff;
+  --surface-overlay: rgba(10, 20, 38, 0.78);
+  --background-overlay: rgba(5, 10, 21, 0.86);
+  --glow-accent: rgba(143, 216, 255, 0.12);
+
+  background: var(--background);
+  color: var(--foreground);
+  padding: 0 0 44px 0;
+}
+
+/* Candy-cane accent bar */
+.theme :global(.accent-bar) {
+  background: linear-gradient(to bottom, var(--holly), var(--gold), var(--pine), var(--ice));
+  opacity: 0.85;
+}
+
+/* Orbs — ice, holly, pine (same recipe as the bootcamp deck) */
+.orbIce {
+  width: 520px; height: 520px;
+  top: -160px; right: -120px;
+  background: radial-gradient(circle at 40% 40%, rgba(143, 216, 255, 0.55), rgba(52, 71, 158, 0.35) 45%, transparent 70%);
+}
+.orbHolly {
+  width: 300px; height: 300px;
+  bottom: -80px; right: 160px;
+  background: radial-gradient(circle, rgba(255, 77, 97, 0.30), transparent 70%);
+}
+.orbPine {
+  width: 380px; height: 380px;
+  bottom: -140px; left: -80px;
+  background: radial-gradient(circle, rgba(31, 164, 99, 0.45), transparent 70%);
+}
+
+.body {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--ice);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--ice) 40%, transparent);
+  background: color-mix(in srgb, var(--ice) 8%, transparent);
+  color: var(--frost);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.title {
+  font-size: clamp(34px, 4.2vw, 56px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -1.6px;
+  color: var(--foreground);
+}
+
+.highlight {
+  background: linear-gradient(100deg, var(--ice) 10%, var(--frost) 45%, var(--holly) 110%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.lead {
+  font-size: clamp(15px, 1.5vw, 19px);
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+  max-width: 820px;
+}
+
+.card {
+  position: relative;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--card) 92%, var(--ice) 8%), var(--card));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 22px 20px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: 20px; right: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--card-accent, var(--ice)), color-mix(in srgb, var(--holly) 70%, transparent), transparent);
+  opacity: 0.85;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--chip-color, var(--ice)) 40%, transparent);
+  background: color-mix(in srgb, var(--chip-color, var(--ice)) 10%, transparent);
+  color: var(--chip-color, var(--ice));
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mono {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+}
